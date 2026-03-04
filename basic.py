@@ -7,7 +7,8 @@ from imutils import face_utils                 #to get the landmark ids of the l
 
 
 
-cam = cv2.VideoCapture('assets/me_blinking.mp4')
+cam = cv2.VideoCapture(0)
+# cam = cv2.VideoCapture('assets/me_blinking.mp4')
 
 #------defining a function to calulate the EAR-----------#
 def calculate_EAR(eye) :
@@ -54,6 +55,10 @@ while 1 :
     #-------Reading the frame from the video--------#
     _,frame = cam.read()
     frame = imutils.resize(frame,width=640)
+
+    # keep an image copy for display even if no faces are detected
+    img = frame.copy()
+
     #---converting frame to gray scale to pass to detector----#
     img_gray = cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
     #---detecting the faces---#
